@@ -12,7 +12,7 @@ export const WATER_Y = 318;
 export const PIER_Y = 268;
 
 /** The rod tip, where the line leaves the rod. */
-export const ROD_TIP = { x: 218, y: 214 };
+export const ROD_TIP = { x: 336, y: 118 };
 
 /** One full fishing day: 06:00 to 18:00 in this many real seconds. */
 export const DAY_SECONDS = 240;
@@ -52,13 +52,13 @@ export const BAITS = [
  * hard it pulls while being reeled, `interest` how fast it notices the hook.
  */
 export const SPECIES = [
-  { key: 'minnow', name: 'Minnow', value: 1, size: 18, depth: [40, 130], speed: 46, weight: 30, fight: 14, interest: 1.6, body: '#c8d2dc', belly: '#eef3f6', fin: '#9fb2c0' },
-  { key: 'bluegill', name: 'Bluegill', value: 3, size: 24, depth: [70, 170], speed: 58, weight: 24, fight: 22, interest: 1.2, body: '#e8913a', belly: '#f6c453', fin: '#3f6fb5' },
-  { key: 'perch', name: 'Perch', value: 5, size: 28, depth: [110, 210], speed: 66, weight: 18, fight: 30, interest: 1.0, body: '#7fae4c', belly: '#e8e3a0', fin: '#c98a2e' },
-  { key: 'catfish', name: 'Catfish', value: 9, size: 42, depth: [170, 290], speed: 44, weight: 10, fight: 44, interest: 0.8, body: '#6b7280', belly: '#b9c0c9', fin: '#4b5563' },
-  { key: 'koi', name: 'Golden Koi', value: 25, size: 34, depth: [190, 300], speed: 84, weight: 3, fight: 58, interest: 0.9, body: '#f2b705', belly: '#ffe066', fin: '#e07b00' },
-  { key: 'boot', name: 'Old Boot', value: 0, size: 30, depth: [60, 300], speed: 12, weight: 4, fight: 6, interest: 0.5, body: '#5d4037', belly: '#795548', fin: '#4e342e', junk: true },
-  { key: 'chest', name: 'Sunken Chest', value: 40, size: 44, depth: [260, 310], speed: 8, weight: 1, fight: 70, interest: 0.4, body: '#8d6e3f', belly: '#d4af37', fin: '#5d4037', junk: true, treasure: true },
+  { key: 'minnow', name: 'Minnow', value: 1, size: 44, depth: [40, 130], speed: 46, weight: 30, fight: 14, interest: 1.6, body: '#8fb8d8', belly: '#eaf6ff', fin: '#3f7fa8' },
+  { key: 'bluegill', name: 'Bluegill', value: 3, size: 58, depth: [70, 170], speed: 58, weight: 24, fight: 22, interest: 1.2, body: '#ff8c1a', belly: '#ffd94d', fin: '#2563eb' },
+  { key: 'perch', name: 'Perch', value: 5, size: 66, depth: [110, 210], speed: 66, weight: 18, fight: 30, interest: 1.0, body: '#65a30d', belly: '#fef08a', fin: '#ea580c' },
+  { key: 'catfish', name: 'Catfish', value: 9, size: 96, depth: [170, 290], speed: 44, weight: 10, fight: 44, interest: 0.8, body: '#7c8aa0', belly: '#e2e8f0', fin: '#334155' },
+  { key: 'koi', name: 'Golden Koi', value: 25, size: 88, depth: [190, 300], speed: 84, weight: 3, fight: 58, interest: 0.9, body: '#ffb300', belly: '#fff3b0', fin: '#ff6d00' },
+  { key: 'boot', name: 'Old Boot', value: 0, size: 64, depth: [60, 300], speed: 12, weight: 4, fight: 6, interest: 0.5, body: '#6d4c2f', belly: '#a1887f', fin: '#4e342e', junk: true },
+  { key: 'chest', name: 'Sunken Chest', value: 40, size: 96, depth: [260, 310], speed: 8, weight: 1, fight: 70, interest: 0.4, body: '#8d6e3f', belly: '#ffd700', fin: '#5d4037', junk: true, treasure: true },
 ];
 
 export const FISH_COUNT = 9;

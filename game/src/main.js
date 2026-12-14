@@ -64,12 +64,12 @@ function handleEvents(events) {
 
 function clickBuysBait() {
   // The shop lives in the right-hand panel: a click on a bait row buys it.
+  // Geometry mirrors render.js (PANEL_X / SHOP_Y / SHOP_ROW_H).
   const { x, y } = input.mouse;
-  if (x < 984 || x > 1262) return null;
-  const sy = 64 + 262;
+  if (x < 976 || x > 1264) return null;
   for (let i = 0; i < 3; i += 1) {
-    const by = sy + 54 + i * 36;
-    if (y >= by - 20 && y <= by + 10) return i;
+    const by = 424 + 56 + i * 56;
+    if (y >= by && y <= by + 50) return i;
   }
   return null;
 }

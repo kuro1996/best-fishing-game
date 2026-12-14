@@ -14,8 +14,10 @@ one lake, and a simple question: how much is your day worth? Cast where the
 fish are — far casts reach deeper water — wait for the bite, then reel in
 bursts: hold while the line is calm, ease off when it turns red, or it snaps.
 Seven kinds of catch swim below, from a $1 Minnow to a $40 Sunken Chest and
-a rare Golden Koi. Sell the day's catch in the log, spend the coins on better
-bait, and beat $60 before the sun sets.
+a rare Golden Koi. Sell the day's catch in the pictorial log, spend the coins
+on better bait, and beat $60 before the sun sets. Land fish back-to-back to
+build a hot streak — every third catch in a row pays a bonus, but one snapped
+line (or one old boot) resets it to zero.
 
 ## How to play
 
@@ -26,6 +28,8 @@ bait, and beat $60 before the sun sets.
   with coins earned from catches. Better bait, faster bites, rarer fish.
 - **Pause:** P or Esc. **Mute:** M. **New day:** R on the summary screen.
 - **Goal:** $60 of catch before 18:00. The day ends at sunset either way.
+- **Streak:** every 3rd catch without a snap pays a bonus (half the fish's
+  price, minimum $2).
 
 ## Run it
 
@@ -55,7 +59,8 @@ staged deterministically with `?shot=cover|bite|catch|dayend&seed=7`.
 ## Verification
 
 - Logic tests + headless autopilot: `node ../fishing-logic-test.mjs`
-  (72 checks; the autopilot wins 7 of 10 days and never snaps a line).
+  (72 checks; the autopilot wins 8 of 10 days, averages $85 a day with
+  streak bonuses, and never snaps a line).
 - Screenshots: `node ../fishing-shots-cdp.mjs` — 4 real 1280×720 renders,
   each under 256 KiB, visually checked.
 - `main.ts` run twice produces a byte-identical `dossier.json`.

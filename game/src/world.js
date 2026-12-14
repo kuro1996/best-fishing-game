@@ -56,6 +56,11 @@ export class World {
     this.banner = null;
     this.bannerTime = 0;
     this.win = false;
+    // Hot streak: catches in a row without a snap. Every 3rd catch in a
+    // streak pays a bonus, so careful reeling is worth real money.
+    this.streak = 0;
+    this.bestStreak = 0;
+    this.lastCatch = null;
     this.fish = [];
     for (let i = 0; i < POOL_SIZE; i += 1) this.fish.push(this._spawnFish(i < FISH_COUNT));
     this.ripple = 0;
@@ -230,6 +235,7 @@ export class World {
       this.tension = Math.max(0, this.tension);
       if (this.tension >= REEL.maxTension) {
         this.phase = PHASE_SNAPPED;
+        this.streak = 0;
         this.banner = { kind: 'snap', text: 'SNAPPED! The line broke…' };
         this.bannerTime = 1.6;
         this.hooked = null;
@@ -253,21 +259,31 @@ export class World {
   _landCatch(fish) {
     const species = fish.species;
     this.catches += 1;
-    this.dayValue += species.value;
-    this.coins += species.value;
-    const entry = { name: species.name, value: species.value, time: this.clockText(), junk: !!species.junk };
+    // Junk breaks the streak; real fish build it. Every 3rd fish in a row
+    // pays a streak bonus on top of its price.
+    this.streak = species.junk && !species.treasure ? 0 : this.streak + 1;
+    this.bestStreak = Math.max(this.bestStreak, this.streak);
+    const bonus = this.streak > 0 && this.streak % 3 === 0 ? Math.max(2, Math.round(species.value / 2)) : 0;
+    const total = species.value + bonus;
+    this.dayValue += total;
+    this.coins += total;
+    const entry = {
+      key: species.key, name: species.name, value: total, base: species.value,
+      bonus, time: this.clockText(), junk: !!species.junk,
+    };
     this.log.unshift(entry);
     if (this.log.length > 8) this.log.length = 8;
-    if (!this.bestCatch || species.value > this.bestCatch.value) {
-      this.bestCatch = { name: species.name, value: species.value };
+    this.lastCatch = entry;
+    if (!this.bestCatch || total > this.bestCatch.value) {
+      this.bestCatch = { key: species.key, name: species.name, value: total };
     }
     this.banner = {
-      kind: species.junk ? 'junk' : 'catch',
-      text: species.junk
+      kind: species.junk && !species.treasure ? 'junk' : 'catch',
+      text: species.junk && !species.treasure
         ? `${species.name}… worth $0. Toss it back!`
-        : `CAUGHT! ${species.name}  +$${species.value}`,
+        : `CAUGHT! ${species.name}  +$${total}`,
     };
-    this.bannerTime = 1.8;
+    this.bannerTime = 2.2;
     this.phase = PHASE_CAUGHT;
     this.hooked = null;
     this._respawn(fish);

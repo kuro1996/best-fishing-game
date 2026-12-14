@@ -62,13 +62,13 @@ export function stageShot(name, world) {
   if (name === 'bite') {
     // Cast, wait for the bite, then reel until the fish is halfway up: the
     // line, the hooked fish and the tension bar are all on screen.
-    run(world, LIMIT_SECONDS, (w) => w.phase === PHASE_REELING && w.lineLength < 240);
+    run(world, LIMIT_SECONDS, (w) => w.phase === PHASE_REELING && w.hooked && w.hooked.species.value >= 5 && w.lineLength < 380 && w.catches >= 1 && w.hooked.x > 430 && w.hooked.x < 850);
     return { screen: SCREEN_PLAY, best: 47 };
   }
   if (name === 'catch') {
     // Play until two catches land: the banner, the counted catch and the log
     // with the day's value are all visible.
-    run(world, LIMIT_SECONDS, (w) => w.catches >= 2 && w.phase === PHASE_CAUGHT);
+    run(world, LIMIT_SECONDS, (w) => w.catches >= 2 && w.phase === PHASE_CAUGHT && w.bannerTime < 1.9);
     return { screen: SCREEN_PLAY, best: 47 };
   }
   if (name === 'dayend') {
